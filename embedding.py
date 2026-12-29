@@ -18,7 +18,7 @@ def embed(texts: list[str], task_type: EmbeddingTaskType) -> list[list[float]]:
             contents=texts,
             config=genai.types.EmbedContentConfig(
                 task_type=task_type,
-                output_dimansionality=DIMENSIONS,
+                output_dimensionality=DIMENSIONS,
             ),
         )
 

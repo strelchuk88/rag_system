@@ -36,7 +36,14 @@ def index_document():
         )
 
         for text, vector in zip(doc_texts, vectors):
-            conn.execute("""
-                INSERT INTO chunks (content, embedding)
-                VALUES (%s, %s)
-            """), (text, Vector(vector))
+            conn.execute(
+                """
+                    INSERT INTO chunks (content, embedding)
+                    VALUES (%s, %s)
+                """, (text, Vector(vector))
+            )
+
+
+if __name__ == "__main__":
+    index_document()
+    print("Документы проиндексированы")
