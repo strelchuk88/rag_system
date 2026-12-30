@@ -1,10 +1,21 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+
+from app.db.db_helper import db_helper
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    await db_helper.dispose()
 
 
 def create_app():
     app = FastAPI(
         debug=True,
         docs_url="/swagger",
-        title="Rag Service"
+        title="Rag Service",
+        lifespan=lifespan
     )
     return app
