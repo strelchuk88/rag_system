@@ -1,24 +1,22 @@
-import os
-
-from dotenv import load_dotenv
 from google import genai
 
-from enums import EmbeddingTaskType
+from enum import StrEnum
+from app.settings import settings
 
-load_dotenv()
 
-EMBEDDING_MODEL = "gemini-embedding-001"
-DIMENSIONS = 768
+class EmbeddingTaskType(StrEnum):
+    RETRIEVAL_DOCUMENT = "RETRIEVAL_DOCUMENT"
+    RETRIEVAL_QUERY = "RETRIEVAL_QUERY"
 
 
 def embed(texts: list[str], task_type: EmbeddingTaskType) -> list[list[float]]:
-    with genai.Client(api_key=os.getenv("GEMINI_API_KEY")) as client:
+    with genai.Client(api_key=settings.GEMINI_API_KEY) as client:
         response = client.models.embed_content(
-            model=EMBEDDING_MODEL,
+            model=settings.EMBEDDING_MODEL,
             contents=texts,
             config=genai.types.EmbedContentConfig(
                 task_type=task_type,
-                output_dimensionality=DIMENSIONS,
+                output_dimensionality=settings.DIMENSIONS,
             ),
         )
 

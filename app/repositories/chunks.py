@@ -23,3 +23,13 @@ class ChunkRepository:
         )
         result = await self.session.execute(stmt)
         return result.all()
+
+    async def add_chunks(self, texts: list[str], vectors: list[list[float]]):
+        new_chunks = [
+            Chunk(
+                content=text,
+                embedding=vector
+            ) for text, vector in zip(texts, vectors)
+        ]
+
+        self.session.add_all(new_chunks)
