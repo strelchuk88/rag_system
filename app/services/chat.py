@@ -2,7 +2,7 @@ from app.repositories.chunks import ChunkRepository
 
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-from app.settings import settings
+from app.settings import settings, BASE_DIR
 from app.ai.embedding import embed, EmbeddingTaskType
 
 
@@ -30,3 +30,15 @@ class ChatService:
         ])
 
         return response.text
+
+    async def index_document(self):
+        paths = (BASE_DIR / "docs").glob("*")
+        doc_texts = [path.read_text() for path in paths]
+
+        vectors = embed(
+            texts=doc_texts,
+            task_type=EmbeddingTaskType.RETRIEVAL_DOCUMENT
+        )
+
+        result = await self.repository.add_chunks(doc_texts, vectors)
+        return result

@@ -25,3 +25,16 @@ async def ask(
         data=ChatResponseSchema(result=result),
         success=True
     )
+
+
+@router.post(
+    path="/index-document",
+    summary="Индексация документов",
+    response_model=BaseResponse
+)
+async def index_document(service: ChatService = Depends(get_chat_service)):
+    await service.index_document()
+    return BaseResponse(
+        message="The documents have been indexed",
+        success=True
+    )
