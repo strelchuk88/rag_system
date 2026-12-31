@@ -1,5 +1,6 @@
 from app.repositories.chunks import ChunkRepository
 
+from sqlalchemy.ext.asyncio import AsyncSession
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 from app.settings import settings, BASE_DIR
@@ -8,7 +9,8 @@ from app.ai.embedding import embed, EmbeddingTaskType
 
 class ChatService:
 
-    def __init__(self, repository: ChunkRepository):
+    def __init__(self, session: AsyncSession, repository: ChunkRepository):
+        self.session = session
         self.repository = repository
 
     async def search(self, question: str):
@@ -41,4 +43,5 @@ class ChatService:
         )
 
         result = await self.repository.add_chunks(doc_texts, vectors)
+        await self.session.commit()
         return result

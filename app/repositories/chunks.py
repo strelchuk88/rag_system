@@ -33,4 +33,3 @@ class ChunkRepository:
         ]
 
         self.session.add_all(new_chunks)
-        await self.session.commit()

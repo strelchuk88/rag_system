@@ -15,9 +15,10 @@ def get_chunk_repository(
 
 
 def get_chat_service(
+    session: AsyncSession = Depends(get_session),
     repository: ChunkRepository = Depends(get_chunk_repository)
 ):
-    return ChatService(repository=repository)
+    return ChatService(session=session, repository=repository)
 
 
 def get_llm():
