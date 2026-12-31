@@ -1,6 +1,8 @@
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
+from langchain_google_genai import ChatGoogleGenerativeAI
 
+from app.settings import settings
 from app.repositories.chunks import ChunkRepository
 from app.services.chat import ChatService
 from app.db.session import get_session
@@ -16,3 +18,10 @@ def get_chat_service(
     repository: ChunkRepository = Depends(get_chunk_repository)
 ):
     return ChatService(repository=repository)
+
+
+def get_llm():
+    return ChatGoogleGenerativeAI(
+        model=settings.CHAT_MODEL,
+        api_key=settings.GEMINI_API_KEY
+    )

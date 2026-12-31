@@ -13,7 +13,7 @@ class ChatService:
 
     async def search(self, question: str):
         vector = embed([question], EmbeddingTaskType.RETRIEVAL_QUERY)
-        return await self.repository.search(vector)
+        return await self.repository.search(vector[0])
 
     async def get_context(self, question):
         return [
