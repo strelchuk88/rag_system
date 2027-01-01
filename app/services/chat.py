@@ -1,7 +1,7 @@
 from app.repositories.chunks import ChunkRepository
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.language_models import BaseChatModel
 
 from app.settings import settings, BASE_DIR
 from app.ai.embedding import embed, EmbeddingTaskType
@@ -23,7 +23,7 @@ class ChatService:
             for id, content, _ in await self.search(question)
         ]
 
-    async def answer(self, question: str, llm: ChatGoogleGenerativeAI):
+    async def answer(self, question: str, llm: BaseChatModel):
         context = await self.get_context(question)
 
         response = llm.invoke([

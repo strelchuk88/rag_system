@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str
     EMBEDDING_MODEL: str
     CHAT_MODEL: str
+    CHAT_MODEL_PROVIDER: str
     DIMENSIONS: int
     SYSTEM_PROMPT: str
 
