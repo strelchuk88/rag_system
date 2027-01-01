@@ -2,6 +2,7 @@ services:
   db:
     image: pgvector/pgvector:pg17
     container_name: rag_postgres
+    restart: always
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: root
@@ -10,6 +11,22 @@ services:
       - 5433:5432
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+  rag_backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag_backend
+    ports:
+      - "8000:8000"
+    command: /bin/sh -c "alembic upgrade head && uvicorn --factory app.main:create_app --reload --host 0.0.0.0 --port 8000"
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      - db
+    volumes:
+      - .:/app
 
 volumes:
   pgdata:

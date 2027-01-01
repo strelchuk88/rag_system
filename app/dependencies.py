@@ -24,5 +24,7 @@ def get_chat_service(
 def get_llm():
     return ChatGoogleGenerativeAI(
         model=settings.CHAT_MODEL,
-        api_key=settings.GEMINI_API_KEY
+        api_key=settings.GEMINI_API_KEY,
+        timeout=20,
+        max_retries=0
     )
